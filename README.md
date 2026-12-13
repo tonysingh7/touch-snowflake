@@ -8,7 +8,9 @@ six LEDs. Let go and it fades out over a second.
 It's designed as a first soldering kit (every part is through-hole, every value is printed on the
 board) that still has real circuit theory in it for engineering students.
 
-![Touch Snowflake, angled view](docs/img/hd_iso.png)
+![Touch Snowflake with its LEDs lit](docs/img/blender_hero.png)
+
+Touch demo (an animation timed from the circuit simulation): [touch-demo.mp4](docs/img/touch-demo.mp4)
 
 | | |
 |---|---|
@@ -37,7 +39,9 @@ hardware/tools/           Python scripts that generate the whole design
   build_pcb.py            writes the board: outline, placement, routing, art, pour
   fab.py                  ERC/DRC gate, Gerbers, BOM, PDFs
   models3d.py             3D model of the coin-cell holder (renders only)
-  render_hd.sh            4K renders into docs/img
+  render_hd.sh            4K KiCad renders into docs/img
+  render_blender.py       photoreal Blender stills and the touch animation
+  render_all.sh           runs render_blender.py for every shot and encodes the video
 fabrication/              the order package: Gerber zip and BOM
 docs/                     ordering, assembly, theory, schematic and assembly PDFs, check reports, renders
 sim/touch.cir             ngspice model of the circuit
