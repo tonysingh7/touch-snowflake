@@ -3,6 +3,7 @@
 
   fabrication/touch-snowflake_rev-a_gerbers.zip   upload this to JLCPCB (or any fab) as-is
   fabrication/touch-snowflake_rev-a_bom.csv       parts list for the hand-soldered kit
+  fabrication/touch-snowflake_rev-a_jlc_*.csv     BOM and CPL for JLCPCB assembly (see jlc.py)
   docs/touch-snowflake_schematic.pdf
   docs/touch-snowflake_assembly.pdf               where every part goes, with its value
   docs/DRC_report.json, docs/ERC_report.json      both must be clean before an order
@@ -19,6 +20,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(__file__))
 import design  # noqa: E402
+import jlc  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HW = os.path.dirname(HERE)
@@ -116,4 +118,6 @@ if __name__ == "__main__":
     checks()
     gerbers()
     bom()
+    jlc.main()
+    jlc.main(with_holder=True)
     pdfs()

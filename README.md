@@ -25,6 +25,7 @@ Touch demo (an animation timed from the circuit simulation): [touch-demo.mp4](do
 1. **Order the PCB:** upload [`fabrication/touch-snowflake_rev-a_gerbers.zip`](fabrication/touch-snowflake_rev-a_gerbers.zip)
    to JLCPCB or any other board house. [docs/ORDER.md](docs/ORDER.md) lists the exact options to pick.
 2. **Get the parts:** [`fabrication/touch-snowflake_rev-a_bom.csv`](fabrication/touch-snowflake_rev-a_bom.csv). All of them are common parts.
+   Or have JLC assemble the boards: the BOM and CPL with LCSC part numbers are in `fabrication/`, see [docs/ORDER.md](docs/ORDER.md#or-have-jlcpcb-assemble-it-pcba).
 3. **Solder it:** [docs/ASSEMBLY.md](docs/ASSEMBLY.md), about 30 minutes.
 
 How the circuit works, the simulated numbers and some experiments to try are in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
@@ -41,8 +42,9 @@ hardware/tools/           Python scripts that generate the whole design
   models3d.py             3D model of the coin-cell holder (renders only)
   render_hd.sh            4K KiCad renders into docs/img
   render_blender.py       photoreal Blender stills and the touch animation
+  jlc.py                  JLCPCB assembly BOM and CPL
   render_all.sh           runs render_blender.py for every shot and encodes the video
-fabrication/              the order package: Gerber zip and BOM
+fabrication/              the order package: Gerber zip, BOM, and JLC assembly BOM + CPL
 docs/                     ordering, assembly, theory, schematic and assembly PDFs, check reports, renders
 sim/touch.cir             ngspice model of the circuit
 sim/corners.py            worst-case check: part spread, temperature, cell age, leakage

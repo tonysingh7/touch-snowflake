@@ -38,4 +38,20 @@ for k in range(6):
     PARTS["R%d" % (6 + k)] = ("47", FP_R_AXIAL, {"1": "LED_A", "2": "A%d" % (k + 1)}, "Resistor 47 Ω, 1/4 W, 5 %")
     PARTS["D%d" % (1 + k)] = ("White", FP_LED, {"1": "GND", "2": "A%d" % (k + 1)}, "LED 5 mm white, diffused, Vf 3.1 V or less (typical, at 20 mA)")
 
+# JLCPCB / LCSC part numbers for factory assembly (PCBA), by value. All in stock when chosen (December 2026);
+# all through-hole, so JLC hand-solders them. The resistors are one metal-film series that fits the footprints.
+LCSC = {
+    "10k": "C119347",     # MF1/4W-10KΩ±1%
+    "10M": "C136529",     # MF1/4W-10MΩ±1%
+    "1M": "C119389",      # MF1/4W-1MΩ±1%
+    "1k": "C119324",      # MF1/4W-1KΩ±1%
+    "47k": "C119362",     # MF1/4W-47KΩ±1%
+    "47": "C119296",      # MF1/4W-47Ω±1%
+    "100n": "C5632430",   # 100 nF 50 V X7R, 2.54 mm leaded MLCC
+    "2N3904": "C124482",  # onsemi 2N3904BU, E-B-C
+    "2N3906": "C124483",  # onsemi 2N3906BU, E-B-C
+    "White": "C52034717", # 5A4WUC, 5 mm white, 2.8 to 3.2 V at 20 mA
+    "CR2032": "C2979167", # MYOUNG BS-07-A1BJ001, the footprint's own part
+}
+
 HOLES = ["H%d" % (k + 1) for k in range(6)]   # board-only hanging holes at the six tips
