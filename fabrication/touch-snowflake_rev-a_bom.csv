@@ -1,0 +1,12 @@
+Qty,References,Value,Part,Footprint,Suggested part
+1,BT1,CR2032,"CR2032 coin-cell holder, through-hole (MYOUNG BS-07 or equivalent)",BatteryHolder_MYOUNG_BS-07-A1BJ001_CR2032,MYOUNG BS-07-A1BJ001 or any through-hole CR2032 holder with 20.8 mm pin spacing
+1,C1,100n,"Ceramic capacitor 100 nF, 2.5 mm pitch",C_Disc_D5.0mm_W2.5mm_P2.50mm,any
+6,D1 D2 D3 D4 D5 D6,White,"LED 5 mm white, diffused (Vf ≈ 2.8 V)",LED_D5.0mm,any
+2,Q1 Q2,2N3904,"NPN transistor 2N3904, TO-92",TO-92_Inline_Wide,onsemi 2N3904BU or equivalent
+1,Q3,2N3906,"PNP transistor 2N3906, TO-92",TO-92_Inline_Wide,onsemi 2N3906BU or equivalent
+1,R1,10k,"Resistor 10 kΩ, 1/4 W, 5 %",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,any
+1,R2,10M,"Resistor 10 MΩ, 1/4 W, 5 %",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,any
+1,R3,1M,"Resistor 1 MΩ, 1/4 W, 5 %",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,any
+1,R4,1k,"Resistor 1 kΩ, 1/4 W, 5 %",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,any
+1,R5,47k,"Resistor 47 kΩ, 1/4 W, 5 %",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,any
+6,R6 R7 R8 R9 R10 R11,47,"Resistor 47 Ω, 1/4 W, 5 %",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,any

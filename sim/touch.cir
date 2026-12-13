@@ -1,0 +1,56 @@
+* Touch Snowflake: touch -> Darlington -> PNP switch -> six white LEDs, from a CR2032
+.model Q2N3904 NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085 VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4 VTF=4 XTF=2 RB=10)
+.model Q2N3906 PNP(IS=1.41f XTI=3 EG=1.11 VAF=18.7 BF=180.7 NE=1.5 ISE=0 IKF=80m XTB=1.5 BR=4.977 NC=2 ISC=0 IKR=0 RC=2.5 CJC=9.728p MJC=.5776 VJC=.75 FC=.5 CJE=8.063p MJE=.3677 VJE=.75 TR=33.42n TF=179.3p ITF=.4 VTF=4 XTF=6 RB=10)
+* White 5 mm LED, fitted to about 2.65 V at 1 mA and 2.8 V at 5 mA (approximate, not a vendor model)
+.model DWHT D(IS=4.5e-16 N=3.6 RS=8)
+.param rskin=2meg
+* CR2032: open-circuit voltage swept below, ~15 ohm internal resistance
+VCELL cell 0 {vbat}
+RINT cell vbat 15
+* finger (touch at t = 0.1 s, release at t = 1.1 s): switched skin resistance between VBAT pad and TOUCH pad
+SF vbat touch ctl 0 SWM
+.model SWM SW(RON={rskin} ROFF=1e13 VT=0.5)
+VCTL ctl 0 PULSE(0 1 0.1 1u 1u 1 10)
+R1 touch b1 10k
+R2 b1 0 10meg
+C1 b1 0 100n
+Q1 dc b1 b2 Q2N3904
+R3 b2 0 1meg
+Q2 dc b2 0 Q2N3904
+R4 q3b dc 1k
+R5 vbat q3b 47k
+Q3 leda q3b vbat Q2N3906
+R6 leda a1 47
+D1 a1 0 DWHT
+R7 leda a2 47
+D2 a2 0 DWHT
+R8 leda a3 47
+D3 a3 0 DWHT
+R9 leda a4 47
+D4 a4 0 DWHT
+R10 leda a5 47
+D5 a5 0 DWHT
+R11 leda a6 47
+D6 a6 0 DWHT
+.param vbat=3.0
+* Run: ngspice -b touch.cir
+* Prints, for each cell voltage and skin resistance: LED current while touched (ion),
+* idle current (ioff), time to reach 10 mA (ton) and time after release to fall to 1 mA (tfade).
+.control
+foreach vb 3.2 3.0 2.7
+  foreach rs 500k 2meg 10meg 30meg
+    alterparam vbat=$vb
+    alterparam rskin=$rs
+    reset
+    tran 1m 2.5
+    let iled=i(vcell)*-1
+    meas tran ion  avg iled from=0.8 to=1.0
+    meas tran ioff avg iled from=0.0 to=0.09
+    meas tran va1 avg v(a1) from=0.8 to=1.0
+    meas tran ton  when iled=10m rise=1
+    meas tran tfade when iled=1m fall=1
+    echo "VBAT=$vb Rskin=$rs"
+  end
+end
+.endc
+.end

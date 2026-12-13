@@ -1,0 +1,8 @@
+# KiCad local state
+*.lck
+*-backups/
+fp-info-cache
+*.kicad_prl
+_autosave-*
+# Python
+__pycache__/
