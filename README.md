@@ -45,6 +45,7 @@ hardware/tools/           Python scripts that generate the whole design
 fabrication/              the order package: Gerber zip and BOM
 docs/                     ordering, assembly, theory, schematic and assembly PDFs, check reports, renders
 sim/touch.cir             ngspice model of the circuit
+sim/corners.py            worst-case check: part spread, temperature, cell age, leakage
 ```
 
 The design is generated from code: edit `hardware/tools/design.py` or the generators, then run

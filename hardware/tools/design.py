@@ -36,6 +36,6 @@ PARTS = {
 }
 for k in range(6):
     PARTS["R%d" % (6 + k)] = ("47", FP_R_AXIAL, {"1": "LED_A", "2": "A%d" % (k + 1)}, "Resistor 47 Ω, 1/4 W, 5 %")
-    PARTS["D%d" % (1 + k)] = ("White", FP_LED, {"1": "GND", "2": "A%d" % (k + 1)}, "LED 5 mm white, diffused (Vf ≈ 2.8 V)")
+    PARTS["D%d" % (1 + k)] = ("White", FP_LED, {"1": "GND", "2": "A%d" % (k + 1)}, "LED 5 mm white, diffused, Vf 3.1 V or less (typical, at 20 mA)")
 
 HOLES = ["H%d" % (k + 1) for k in range(6)]   # board-only hanging holes at the six tips

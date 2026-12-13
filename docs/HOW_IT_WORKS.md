@@ -66,6 +66,25 @@ These are simulated values, not bench measurements.
 - Idle current: about **20 pA**
 - Fade-out after release: about **1.2 s**
 
+### Worst case
+
+Typical parts prove little, so [sim/corners.py](../sim/corners.py) (`python3 sim/corners.py`) also runs the bad cases:
+transistors with 40 % of their typical gain, 15 to 35 °C, a fresh cell (3.0 V, 15 Ω) and a tired one (2.8 V, 40 Ω),
+and a dry finger (10 MΩ).
+
+| LEDs | Cell | Worst dry-finger current | Needed |
+|---|---|---|---|
+| 3.1 V at 20 mA (the parts-list spec) | fresh | 6.2 mA | 3 mA, clearly lit |
+| 3.1 V at 20 mA | tired | 2.3 mA | 1 mA, visibly lit |
+| 3.3 V at 20 mA (out of spec) | tired | 1.0 mA | dim |
+
+Untouched at 70 °C the circuit draws 0.03 nA on a clean board and 47 nA with 100 MΩ of surface leakage across the
+electrode (humid air or flux residue), against a 1 µA limit. Leakage much worse than that, like a thick film of flux,
+starts to turn it on, which is why the assembly guide ends with cleaning.
+
+Transistor gain hardly matters: the Darlington has gain to spare. What sets the brightness is how much of the
+cell's voltage is left over after a white LED's forward voltage, which is why the parts list limits the LEDs' voltage.
+
 ## Experiments
 
 **For anyone**

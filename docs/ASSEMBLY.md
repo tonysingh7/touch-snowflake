@@ -33,6 +33,8 @@ The board rests flat on the table while you solder if you start with the shortes
 6. **The coin-cell holder (BT1)** goes on the **back**, with its round body over the outline printed there.
    Solder its two pins from the front; they are the two pads either side of the gold snowflake.
 7. **Trim** every leg on the back to about 1 mm.
+8. **Clean the flux** off both sides, especially around the gold snowflake, with isopropyl alcohol and an old toothbrush. The
+   touch input is so sensitive that sticky flux bridging the electrode can leak enough to dim or flicker the LEDs.
 
 ## Test it
 
@@ -47,6 +49,6 @@ There's no power switch because nothing is drawn while nobody is touching it. Th
 |---|---|
 | Nothing lights | Cell in upside down; Q1/Q2 swapped with Q3; a transistor rotated 180° |
 | Some LEDs light, others don't | Those LEDs are in backwards (long leg must be in the round pad), or a resistor on that arm is unsoldered |
-| LEDs stay on without touching | Solder bridge across the gold pads, or R2 (10M) missing |
+| LEDs stay on or glow faintly without touching | Flux residue across the gold snowflake (clean it, step 8), a solder bridge across the gold pads, or R2 (10M) missing |
 | Only works when pressing hard | Dry skin; try a slightly damp fingertip. Or the 10M and 1M resistors are swapped |
-| Very dim | Cell nearly flat (below about 2.7 V), or 47 Ω resistors swapped with the 47k |
+| Very dim | Cell nearly flat (below about 2.7 V), high-voltage LEDs (over 3.1 V at 20 mA), or 47 Ω resistors swapped with the 47k |

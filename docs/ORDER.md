@@ -31,7 +31,7 @@ common through-hole part, so any electronics supplier will have them (LCSC, Digi
 
 | Qty | Part | Where it goes |
 |---|---|---|
-| 6 | White LED, 5 mm, diffused | D1–D6, one per arm |
+| 6 | White LED, 5 mm, diffused, **typical Vf 3.1 V or less at 20 mA** (check the datasheet; 3.3 V+ parts work but are dim on a used cell) | D1–D6, one per arm |
 | 6 | 47 Ω resistor, 1/4 W | R6–R11, one per arm |
 | 1 | 10 kΩ resistor | R1 |
 | 1 | 10 MΩ resistor | R2 |
